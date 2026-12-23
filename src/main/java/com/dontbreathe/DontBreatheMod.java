@@ -31,10 +31,12 @@ public class DontBreatheMod {
         ENTITIES.register(modBus);
         ITEMS.register(modBus);
         FEATURES.register(modBus);
+        ModCreativeTab.TABS.register(modBus);
 
         ModEntities.init();
         ModItems.init();
         ModFeatures.init();
+        ModCreativeTab.init();
 
         modBus.addListener(this::registerAttributes);
         InfectionSystem.init(modBus);

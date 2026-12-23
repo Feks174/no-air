@@ -16,5 +16,17 @@
   "message.dontbreathe.exposed": "Ты надышался чёрными спорами...",
   "message.dontbreathe.symptom1": "Во рту чёрная слюна. Лёгкие горят.",
   "message.dontbreathe.symptom2": "Кожа темнеет и отслаивается...",
-  "message.dontbreathe.dead": "Зараза добила тебя. Не дышал бы..."
+  "message.dontbreathe.dead": "Зараза добила тебя. Не дышал бы...",
+  "itemGroup.dontbreathe.main": "Don't Breathe",
+  "item.dontbreathe.darkness_icon": "Иконка темноты",
+  "item.dontbreathe.godyonysh_spawn_egg": "Яйцо призыва Гадёныша",
+  "item.dontbreathe.multi_armed_spawn_egg": "Яйцо призыва Многорукого",
+  "item.dontbreathe.multi_armed_brute_spawn_egg": "Яйцо призыва Многорукого исполина",
+  "item.dontbreathe.black_eyed_stalker_spawn_egg": "Яйцо призыва Глазастого сталкера",
+  "item.dontbreathe.colossus_spawn_egg": "Яйцо призыва Колосса",
+  "item.dontbreathe.cultist_spawn_egg": "Яйцо призыва Сектанта",
+  "item.dontbreathe.bandit_spawn_egg": "Яйцо призыва Бандита",
+  "item.dontbreathe.cannibal_spawn_egg": "Яйцо призыва Каннибала",
+  "item.dontbreathe.hunter_spawn_egg": "Яйцо призыва Охотника",
+  "message.dontbreathe.mask_broken": "Фильтр противогаза забился. Маска сломана!"
 }
