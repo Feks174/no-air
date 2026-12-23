@@ -65,14 +65,15 @@ public class ModMobModel<T extends LivingEntity> extends EntityModel<T> {
         root.addOrReplaceChild("body",
                 CubeListBuilder.create().texOffs(16, 16).addBox(-halfBody, 0.0f, -2.0f, p.bodyWidth(), 12.0f, 4.0f),
                 PartPose.ZERO);
-        root.addOrReplaceChild("right_arm",
+        java.util.List<PartDefinition> arms = new java.util.ArrayList<>();
+        arms.add(root.addOrReplaceChild("right_arm",
                 CubeListBuilder.create().texOffs(40, 16).addBox(-p.limbWidth(), -2.0f, -halfLimb,
                         p.limbWidth(), p.armLength(), p.limbWidth()),
-                PartPose.offset(-armX, 2.0f, 0.0f));
-        root.addOrReplaceChild("left_arm",
+                PartPose.offset(-armX, 2.0f, 0.0f)));
+        arms.add(root.addOrReplaceChild("left_arm",
                 CubeListBuilder.create().texOffs(40, 16).mirror().addBox(0.0f, -2.0f, -halfLimb,
                         p.limbWidth(), p.armLength(), p.limbWidth()),
-                PartPose.offset(armX, 2.0f, 0.0f));
+                PartPose.offset(armX, 2.0f, 0.0f)));
         root.addOrReplaceChild("right_leg",
                 CubeListBuilder.create().texOffs(0, 16).addBox(-halfLimb, 0.0f, -halfLimb,
                         p.limbWidth(), p.legLength(), p.limbWidth()),
@@ -84,14 +85,23 @@ public class ModMobModel<T extends LivingEntity> extends EntityModel<T> {
 
         for (int i = 0; i < p.extraArmPairs(); i++) {
             float y = 4.0f + i * 4.0f;
-            root.addOrReplaceChild("extra_right_arm_" + i,
+            arms.add(root.addOrReplaceChild("extra_right_arm_" + i,
                     CubeListBuilder.create().texOffs(40, 16).addBox(-p.limbWidth(), -2.0f, -halfLimb,
                             p.limbWidth(), p.armLength(), p.limbWidth()),
-                    PartPose.offset(-armX, y, 0.0f));
-            root.addOrReplaceChild("extra_left_arm_" + i,
+                    PartPose.offset(-armX, y, 0.0f)));
+            arms.add(root.addOrReplaceChild("extra_left_arm_" + i,
                     CubeListBuilder.create().texOffs(40, 16).mirror().addBox(0.0f, -2.0f, -halfLimb,
                             p.limbWidth(), p.armLength(), p.limbWidth()),
-                    PartPose.offset(armX, y, 0.0f));
+                    PartPose.offset(armX, y, 0.0f)));
+        }
+
+        if (p.skullHead()) {
+            // Long spear-like spikes extending from every arm
+            for (PartDefinition arm : arms) {
+                arm.addOrReplaceChild("spike",
+                        CubeListBuilder.create().texOffs(0, 0).addBox(-0.5f, p.armLength() - 2.0f, -0.5f, 1.0f, 10.0f, 1.0f),
+                        PartPose.ZERO);
+            }
         }
 
         return LayerDefinition.create(mesh, p.texWidth(), p.texHeight());

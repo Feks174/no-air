@@ -14,7 +14,7 @@ public class ModItems {
     }
 
     public static final DeferredItem<Item> GAS_MASK = DontBreatheMod.ITEMS.register("gas_mask",
-            () -> new ArmorItem(ArmorMaterials.IRON, ArmorItem.Type.HELMET, new Item.Properties().durability(2400)));
+            () -> new FilterMaskItem(ArmorMaterials.IRON, ArmorItem.Type.HELMET, new Item.Properties().durability(2400)));
 
     public static final DeferredItem<Item> GAS_MASK_FILTER = DontBreatheMod.ITEMS.register("gas_mask_filter",
             () -> new Item(new Item.Properties()));
@@ -23,7 +23,7 @@ public class ModItems {
             () -> new ArmorItem(ArmorMaterials.LEATHER, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(150)));
 
     public static final DeferredItem<Item> RESPIRATOR = DontBreatheMod.ITEMS.register("respirator",
-            () -> new ArmorItem(ArmorMaterials.CHAIN, ArmorItem.Type.HELMET, new Item.Properties().durability(1200)));
+            () -> new FilterMaskItem(ArmorMaterials.CHAIN, ArmorItem.Type.HELMET, new Item.Properties().durability(1200)));
 
     public static final DeferredItem<Item> BLACK_SLIME_BALL = DontBreatheMod.ITEMS.register("black_slime_ball",
             () -> new Item(new Item.Properties()));

@@ -42,7 +42,8 @@ public class EntityBlackEyedStalker extends Monster {
         LivingEntity target = this.getTarget();
         if (target != null && this.hypnotizeCooldown <= 0 && this.hasLineOfSight(target)
                 && this.distanceTo(target) < 10.0 && this.distanceTo(target) > 3.0) {
-            // Gaze hypnosis: blindness + slowness
+            // Gaze hypnosis: darkness, blindness + slowness
+            target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0));
             target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0));
             target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
             this.hypnotizeCooldown = 200;

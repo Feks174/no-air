@@ -44,9 +44,10 @@ public class EntityColossus extends Monster {
         if (this.screamCooldown <= 0) {
             boolean hit = false;
             for (Player player : this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(24.0))) {
-                // Terrifying scream: nausea + blindness + confusion in a wide radius
+                // Terrifying scream: nausea + blindness + wither in a wide radius
                 player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120, 0));
                 player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 0));
                 hit = true;
             }
             if (hit) {
