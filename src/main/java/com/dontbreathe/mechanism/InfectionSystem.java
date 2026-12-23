@@ -55,9 +55,8 @@ public class InfectionSystem {
             if (protectedByMask) {
                 damageMask(player, mask);
             } else {
-                // Black fog: darkness and lifelong Poison I while breathing spores unprotected
+                // Black fog: darkness closes in when breathing spores unprotected
                 player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
-                player.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
                 if (inf.stage == Stage.CLEAN) {
                     inf.stage = Stage.EXPOSED;
                     inf.infectedAt = player.level().getGameTime();
@@ -69,6 +68,9 @@ public class InfectionSystem {
         }
 
         if (inf.stage != Stage.CLEAN && inf.stage != Stage.DYING) {
+            // There is no cure for the black disease: Poison persists endlessly until death
+            player.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
+
             long now = player.level().getGameTime();
             long remaining = inf.infectedAt + inf.totalDurationTicks - now;
 
