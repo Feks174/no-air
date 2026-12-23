@@ -27,7 +27,8 @@ public class InfectionSystem {
         public int daysLeft = -1;
     }
 
-    private static final long BASE_INFECTION_TICKS = 3 * 24000L; // 3 game days
+    private static final long BASE_INFECTION_TICKS = 3 * 24000L; // 3 game days until death
+    private static final long INCUBATION_TICKS = 24000L; // 20 real minutes = 1 game day incubation
     private static final Map<UUID, Infection> INFECTIONS = new HashMap<>();
 
     public static void init(IEventBus modBus) {
@@ -76,10 +77,8 @@ public class InfectionSystem {
         }
 
         if (inf.stage != Stage.CLEAN && inf.stage != Stage.DYING) {
-            // There is no cure for the black disease: Poison persists endlessly until death
-            player.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
-
             long now = player.level().getGameTime();
+            long elapsed = now - inf.infectedAt;
             long remaining = inf.infectedAt + inf.totalDurationTicks - now;
 
             if (remaining <= 0) {
@@ -91,17 +90,22 @@ public class InfectionSystem {
             }
 
             inf.daysLeft = (int) Math.ceil(remaining / 24000.0);
-            double progress = 1.0 - ((double) remaining / inf.totalDurationTicks);
-            applySymptoms(player, inf, progress);
+
+            if (elapsed >= INCUBATION_TICKS) {
+                // There is no cure: Poison begins after incubation and grows every game day
+                int amp = (int) ((elapsed - INCUBATION_TICKS) / 24000L);
+                player.addEffect(new MobEffectInstance(MobEffects.POISON, 60, amp));
+                applySymptoms(player, inf, amp);
+            }
         }
     }
 
-    private static void applySymptoms(Player player, Infection inf, double progress) {
-        if (progress > 0.66 && inf.stage == Stage.SYMPTOM_1) {
+    private static void applySymptoms(Player player, Infection inf, int amp) {
+        if (amp >= 2 && inf.stage == Stage.SYMPTOM_1) {
             inf.stage = Stage.SYMPTOM_2;
             player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, 1));
             player.displayClientMessage(Component.translatable("message.dontbreathe.symptom2"), true);
-        } else if (progress > 0.33 && inf.stage == Stage.EXPOSED) {
+        } else if (amp >= 1 && inf.stage == Stage.EXPOSED) {
             inf.stage = Stage.SYMPTOM_1;
             player.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200, 1));
             player.displayClientMessage(Component.translatable("message.dontbreathe.symptom1"), true);

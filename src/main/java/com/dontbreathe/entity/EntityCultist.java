@@ -11,6 +11,8 @@ import net.minecraft.world.level.Level;
 public class EntityCultist extends Monster {
     public EntityCultist(EntityType<? extends EntityCultist> type, Level level) {
         super(type, level);
+        this.setPersistenceRequired();
+        this.setCustomNameVisible(false);
         this.xpReward = 10;
     }
 

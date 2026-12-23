@@ -11,6 +11,8 @@ import net.minecraft.world.level.Level;
 public class EntityHunter extends Monster {
     public EntityHunter(EntityType<? extends EntityHunter> type, Level level) {
         super(type, level);
+        this.setPersistenceRequired();
+        this.setCustomNameVisible(false);
         this.xpReward = 15;
     }
 

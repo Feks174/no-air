@@ -11,6 +11,8 @@ import net.minecraft.world.level.Level;
 public class EntityMultiArmed extends Monster {
     public EntityMultiArmed(EntityType<? extends EntityMultiArmed> type, Level level) {
         super(type, level);
+        this.setPersistenceRequired();
+        this.setCustomNameVisible(false);
         this.xpReward = 15;
     }
 

@@ -18,6 +18,8 @@ public class EntityColossus extends Monster {
 
     public EntityColossus(EntityType<? extends EntityColossus> type, Level level) {
         super(type, level);
+        this.setPersistenceRequired();
+        this.setCustomNameVisible(false);
         this.xpReward = 200;
         this.noPhysics = false;
     }

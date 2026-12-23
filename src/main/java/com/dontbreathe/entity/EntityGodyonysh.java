@@ -24,9 +24,12 @@ public class EntityGodyonysh extends Monster {
 
     private int spitCooldown = 0;
     private int attackCooldown = 0;
+    private int ambientSmokeTimer = 0;
 
     public EntityGodyonysh(EntityType<? extends EntityGodyonysh> type, Level level) {
         super(type, level);
+        this.setPersistenceRequired();
+        this.setCustomNameVisible(false);
         this.xpReward = 50;
     }
 
@@ -58,6 +61,14 @@ public class EntityGodyonysh extends Monster {
 
         if (this.spitCooldown > 0) this.spitCooldown--;
         if (this.attackCooldown > 0) this.attackCooldown--;
+
+        // Constant black smoke emission so the hazard is always visible around him
+        if (this.ambientSmokeTimer <= 0) {
+            SporeCloud.spawn(level(), this.blockPosition(), 3.0, 200);
+            this.ambientSmokeTimer = 200;
+        } else {
+            this.ambientSmokeTimer--;
+        }
 
         LivingEntity target = this.getTarget();
         if (target != null && this.spitCooldown <= 0 && this.distanceTo(target) < 12.0) {

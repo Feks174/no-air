@@ -11,6 +11,8 @@ import net.minecraft.world.level.Level;
 public class EntityCannibal extends Monster {
     public EntityCannibal(EntityType<? extends EntityCannibal> type, Level level) {
         super(type, level);
+        this.setPersistenceRequired();
+        this.setCustomNameVisible(false);
         this.xpReward = 15;
     }
 

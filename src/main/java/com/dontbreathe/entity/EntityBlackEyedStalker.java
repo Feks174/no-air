@@ -16,6 +16,8 @@ public class EntityBlackEyedStalker extends Monster {
 
     public EntityBlackEyedStalker(EntityType<? extends EntityBlackEyedStalker> type, Level level) {
         super(type, level);
+        this.setPersistenceRequired();
+        this.setCustomNameVisible(false);
         this.xpReward = 25;
     }
 

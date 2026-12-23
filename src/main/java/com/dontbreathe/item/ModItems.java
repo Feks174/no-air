@@ -2,8 +2,8 @@ package com.dontbreathe.item;
 
 import com.dontbreathe.DontBreatheMod;
 import com.dontbreathe.entity.ModEntities;
+import net.minecraft.core.Holder;
 import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -14,13 +14,13 @@ public class ModItems {
     }
 
     public static final DeferredItem<Item> GAS_MASK = DontBreatheMod.ITEMS.register("gas_mask",
-            () -> new FilterMaskItem(ArmorMaterials.IRON, ArmorItem.Type.HELMET, new Item.Properties().durability(2400)));
+            () -> new FilterMaskItem(Holder.direct(ModArmorMaterials.GAS_MASK), ArmorItem.Type.HELMET, new Item.Properties().durability(2400)));
 
     public static final DeferredItem<Item> GAS_MASK_FILTER = DontBreatheMod.ITEMS.register("gas_mask_filter",
             () -> new Item(new Item.Properties()));
 
     public static final DeferredItem<Item> RESPIRATOR = DontBreatheMod.ITEMS.register("respirator",
-            () -> new FilterMaskItem(ArmorMaterials.CHAIN, ArmorItem.Type.HELMET, new Item.Properties().durability(1200)));
+            () -> new FilterMaskItem(Holder.direct(ModArmorMaterials.RESPIRATOR), ArmorItem.Type.HELMET, new Item.Properties().durability(1200)));
 
     public static final DeferredItem<Item> BLACK_SLIME_BALL = DontBreatheMod.ITEMS.register("black_slime_ball",
             () -> new Item(new Item.Properties()));

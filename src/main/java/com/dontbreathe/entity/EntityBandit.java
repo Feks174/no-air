@@ -11,6 +11,8 @@ import net.minecraft.world.level.Level;
 public class EntityBandit extends Monster {
     public EntityBandit(EntityType<? extends EntityBandit> type, Level level) {
         super(type, level);
+        this.setPersistenceRequired();
+        this.setCustomNameVisible(false);
         this.xpReward = 12;
     }
 

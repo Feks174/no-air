@@ -36,20 +36,30 @@ public class SporeCloud {
 
     public static void spawn(Level level, BlockPos center, double radius, int durationTicks) {
         double scaledRadius = radius * radiusFactor(level, center);
+        int duration = Math.max(durationTicks, 400);
         UUID key = UUID.nameUUIDFromBytes(
                 (level.dimension().location() + center.toShortString()).getBytes());
-        CLOUDS.put(key, new CloudInstance(level, center, scaledRadius, durationTicks));
+        CLOUDS.put(key, new CloudInstance(level, center, scaledRadius, duration));
 
         // Thick black smoke volume: stacked colored clouds at different heights
         for (int i = 0; i < 3; i++) {
             AreaEffectCloud visual = new AreaEffectCloud(level,
                     center.getX() + 0.5, center.getY() + 0.5 + i * 2.0, center.getZ() + 0.5);
             visual.setRadius((float) (scaledRadius * (1.0 - i * 0.2)));
-            visual.setDuration(durationTicks);
+            visual.setDuration(duration);
             visual.setWaitTime(0);
             visual.setParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, 0xFF0A0A10));
             level.addFreshEntity(visual);
         }
+
+        // Dense smoke core for volume
+        AreaEffectCloud smoke = new AreaEffectCloud(level,
+                center.getX() + 0.5, center.getY() + 1.5, center.getZ() + 0.5);
+        smoke.setRadius((float) scaledRadius);
+        smoke.setDuration(duration);
+        smoke.setWaitTime(0);
+        smoke.setParticle(ParticleTypes.LARGE_SMOKE);
+        level.addFreshEntity(smoke);
     }
 
     private static double radiusFactor(Level level, BlockPos pos) {
