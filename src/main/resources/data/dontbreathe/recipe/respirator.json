@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:leather_helmet"
+    },
+    {
+      "item": "dontbreathe:gas_mask_filter"
+    }
+  ],
+  "result": {
+    "id": "dontbreathe:respirator",
+    "count": 1
+  }
+}

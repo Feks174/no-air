@@ -5,9 +5,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -33,10 +33,23 @@ public class InfectionSystem {
     public static void init(IEventBus modBus) {
         NeoForge.EVENT_BUS.addListener(InfectionSystem::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(InfectionSystem::onServerTick);
+        NeoForge.EVENT_BUS.addListener(InfectionSystem::onPlayerDeath);
     }
 
     private static void onServerTick(ServerTickEvent.Post event) {
         SporeCloud.tickAll();
+    }
+
+    private static void onPlayerDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof Player player) {
+            clearInfection(player);
+        }
+    }
+
+    private static void clearInfection(Player player) {
+        INFECTIONS.remove(player.getUUID());
+        player.removeEffect(MobEffects.POISON);
+        player.removeEffect(MobEffects.DARKNESS);
     }
 
     private static void onPlayerTick(PlayerTickEvent.Post event) {
@@ -47,23 +60,18 @@ public class InfectionSystem {
         Infection inf = INFECTIONS.computeIfAbsent(player.getUUID(), k -> new Infection());
 
         boolean inSpores = SporeCloud.isInSpores(player);
-        ItemStack mask = getGasMask(player);
-        boolean protectedByMask = mask != null;
+        boolean protectedByMask = isWearingGasMask(player);
         double tempFactor = TemperatureModifier.infectionSpeedFactor(player);
 
-        if (inSpores) {
-            if (protectedByMask) {
-                damageMask(player, mask);
-            } else {
-                // Black fog: darkness closes in when breathing spores unprotected
-                player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
-                if (inf.stage == Stage.CLEAN) {
-                    inf.stage = Stage.EXPOSED;
-                    inf.infectedAt = player.level().getGameTime();
-                    inf.totalDurationTicks = (long) (BASE_INFECTION_TICKS / tempFactor);
-                    inf.daysLeft = 3;
-                    player.displayClientMessage(Component.translatable("message.dontbreathe.exposed"), true);
-                }
+        if (inSpores && !protectedByMask) {
+            // Gas mask protection is endless while worn; unprotected: black fog
+            player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
+            if (inf.stage == Stage.CLEAN) {
+                inf.stage = Stage.EXPOSED;
+                inf.infectedAt = player.level().getGameTime();
+                inf.totalDurationTicks = (long) (BASE_INFECTION_TICKS / tempFactor);
+                inf.daysLeft = 3;
+                player.displayClientMessage(Component.translatable("message.dontbreathe.exposed"), true);
             }
         }
 
@@ -92,7 +100,6 @@ public class InfectionSystem {
         if (progress > 0.66 && inf.stage == Stage.SYMPTOM_1) {
             inf.stage = Stage.SYMPTOM_2;
             player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 200, 1));
-            player.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
             player.displayClientMessage(Component.translatable("message.dontbreathe.symptom2"), true);
         } else if (progress > 0.33 && inf.stage == Stage.EXPOSED) {
             inf.stage = Stage.SYMPTOM_1;
@@ -101,24 +108,10 @@ public class InfectionSystem {
         }
     }
 
-    private static ItemStack getGasMask(Player player) {
-        ItemStack helmet = player.getItemBySlot(EquipmentSlot.HEAD);
-        if (helmet.is(com.dontbreathe.item.ModItems.GAS_MASK.get())
-                || helmet.is(com.dontbreathe.item.ModItems.RESPIRATOR.get())) {
-            return helmet;
-        }
-        return null;
-    }
-
-    private static void damageMask(Player player, ItemStack mask) {
-        if (!mask.isDamageableItem()) return;
-        int newDamage = mask.getDamageValue() + 1;
-        if (newDamage >= mask.getMaxDamage()) {
-            mask.shrink(1);
-            player.displayClientMessage(Component.translatable("message.dontbreathe.mask_broken"), true);
-        } else {
-            mask.setDamageValue(newDamage);
-        }
+    private static boolean isWearingGasMask(Player player) {
+        var helmet = player.getItemBySlot(EquipmentSlot.HEAD);
+        return helmet.is(com.dontbreathe.item.ModItems.GAS_MASK.get())
+                || helmet.is(com.dontbreathe.item.ModItems.RESPIRATOR.get());
     }
 
     public static Stage getStage(Player player) {

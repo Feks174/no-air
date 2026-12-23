@@ -1,10 +1,10 @@
 package com.dontbreathe.mechanism;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.AreaEffectCloud;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -27,22 +27,34 @@ public class SporeCloud {
         }
 
         public boolean contains(net.minecraft.world.entity.Entity entity) {
-            return entity.blockPosition().distSqr(center) <= radius * radius;
+            double dx = entity.getX() - (center.getX() + 0.5);
+            double dz = entity.getZ() - (center.getZ() + 0.5);
+            double dy = entity.getY() - center.getY();
+            return dx * dx + dz * dz <= radius * radius && dy >= -3.0 && dy <= 6.0;
         }
     }
 
     public static void spawn(Level level, BlockPos center, double radius, int durationTicks) {
+        double scaledRadius = radius * radiusFactor(level, center);
         UUID key = UUID.nameUUIDFromBytes(
                 (level.dimension().location() + center.toShortString()).getBytes());
-        CLOUDS.put(key, new CloudInstance(level, center, radius, durationTicks));
+        CLOUDS.put(key, new CloudInstance(level, center, scaledRadius, durationTicks));
 
-        AreaEffectCloud visual = new AreaEffectCloud(level,
-                center.getX() + 0.5, center.getY() + 0.5, center.getZ() + 0.5);
-        visual.setRadius((float) radius);
-        visual.setDuration(durationTicks);
-        visual.setWaitTime(0);
-        visual.setParticle(ParticleTypes.SCULK_SOUL);
-        level.addFreshEntity(visual);
+        // Thick black smoke volume: stacked colored clouds at different heights
+        for (int i = 0; i < 3; i++) {
+            AreaEffectCloud visual = new AreaEffectCloud(level,
+                    center.getX() + 0.5, center.getY() + 0.5 + i * 2.0, center.getZ() + 0.5);
+            visual.setRadius((float) (scaledRadius * (1.0 - i * 0.2)));
+            visual.setDuration(durationTicks);
+            visual.setWaitTime(0);
+            visual.setParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, 0xFF0A0A10));
+            level.addFreshEntity(visual);
+        }
+    }
+
+    private static double radiusFactor(Level level, BlockPos pos) {
+        float temperature = level.getBiome(pos).value().getBaseTemperature();
+        return temperature <= 0.2f ? 0.6 : 1.0; // smaller clouds in cold biomes
     }
 
     public static void tickAll() {

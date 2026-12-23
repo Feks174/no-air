@@ -1,7 +1,6 @@
 {
   "item.dontbreathe.gas_mask": "Противогаз",
   "item.dontbreathe.gas_mask_filter": "Фильтр противогаза",
-  "item.dontbreathe.scarf": "Шarf",
   "item.dontbreathe.respirator": "Респиратор",
   "item.dontbreathe.black_slime_ball": "Чёрная слюна",
   "entity.dontbreathe.godyonysh": "Гадёныш",
@@ -28,7 +27,6 @@
   "item.dontbreathe.bandit_spawn_egg": "Яйцо призыва Бандита",
   "item.dontbreathe.cannibal_spawn_egg": "Яйцо призыва Каннибала",
   "item.dontbreathe.hunter_spawn_egg": "Яйцо призыва Охотника",
-  "message.dontbreathe.mask_broken": "Фильтр противогаза забился. Маска сломана!",
   "message.dontbreathe.filter_replaced": "Новый фильтр установлен. Маска снова работает.",
   "message.dontbreathe.filter_fresh": "Фильтр ещё в порядке, замена не нужна."
 }

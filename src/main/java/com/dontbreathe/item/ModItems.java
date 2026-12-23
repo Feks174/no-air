@@ -19,9 +19,6 @@ public class ModItems {
     public static final DeferredItem<Item> GAS_MASK_FILTER = DontBreatheMod.ITEMS.register("gas_mask_filter",
             () -> new Item(new Item.Properties()));
 
-    public static final DeferredItem<Item> SCARF = DontBreatheMod.ITEMS.register("scarf",
-            () -> new ArmorItem(ArmorMaterials.LEATHER, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(150)));
-
     public static final DeferredItem<Item> RESPIRATOR = DontBreatheMod.ITEMS.register("respirator",
             () -> new FilterMaskItem(ArmorMaterials.CHAIN, ArmorItem.Type.HELMET, new Item.Properties().durability(1200)));
 
