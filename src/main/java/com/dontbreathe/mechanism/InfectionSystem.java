@@ -54,12 +54,16 @@ public class InfectionSystem {
         if (inSpores) {
             if (protectedByMask) {
                 damageMask(player, mask);
-            } else if (inf.stage == Stage.CLEAN) {
-                inf.stage = Stage.EXPOSED;
-                inf.infectedAt = player.level().getGameTime();
-                inf.totalDurationTicks = (long) (BASE_INFECTION_TICKS / tempFactor);
-                inf.daysLeft = 3;
-                player.displayClientMessage(Component.translatable("message.dontbreathe.exposed"), true);
+            } else {
+                // Black fog: darkness closes in when breathing spores unprotected
+                player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
+                if (inf.stage == Stage.CLEAN) {
+                    inf.stage = Stage.EXPOSED;
+                    inf.infectedAt = player.level().getGameTime();
+                    inf.totalDurationTicks = (long) (BASE_INFECTION_TICKS / tempFactor);
+                    inf.daysLeft = 3;
+                    player.displayClientMessage(Component.translatable("message.dontbreathe.exposed"), true);
+                }
             }
         }
 
