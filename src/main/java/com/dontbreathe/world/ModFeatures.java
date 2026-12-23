@@ -7,6 +7,10 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.neoforged.neoforge.registries.DeferredHolder;
 
 public class ModFeatures {
+    public static void init() {
+        // Forces class loading during mod construction so DeferredRegister entries register in time.
+    }
+
     public static final DeferredHolder<Feature<?>, Feature<NoneFeatureConfiguration>> GRAVEYARD =
             DontBreatheMod.FEATURES.register("graveyard",
                     () -> new GraveyardFeature(NoneFeatureConfiguration.CODEC));

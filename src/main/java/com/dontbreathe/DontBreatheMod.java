@@ -32,6 +32,10 @@ public class DontBreatheMod {
         ITEMS.register(modBus);
         FEATURES.register(modBus);
 
+        ModEntities.init();
+        ModItems.init();
+        ModFeatures.init();
+
         modBus.addListener(this::registerAttributes);
         InfectionSystem.init(modBus);
         LOGGER.info("Don't Breathe mod loaded");

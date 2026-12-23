@@ -6,6 +6,10 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 public class ModItems {
+    public static void init() {
+        // Forces class loading during mod construction so DeferredRegister entries register in time.
+    }
+
     public static final DeferredItem<Item> GAS_MASK = DontBreatheMod.ITEMS.register("gas_mask",
             () -> new Item(new Item.Properties().stacksTo(1).durability(2400)));
 

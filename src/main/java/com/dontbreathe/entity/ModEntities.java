@@ -13,6 +13,10 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import java.util.function.Supplier;
 
 public class ModEntities {
+    public static void init() {
+        // Forces class loading during mod construction so DeferredRegister entries register in time.
+    }
+
     public static final DeferredHolder<EntityType<?>, EntityType<EntityGodyonysh>> GODYONYSH =
             DontBreatheMod.ENTITIES.register("godyonysh",
                     () -> EntityType.Builder.of(EntityGodyonysh::new, MobCategory.MONSTER)
