@@ -10,9 +10,9 @@ public class ModMobRenderer<T extends Monster> extends LivingEntityRenderer<T, M
     private final ResourceLocation texture;
     private final float scale;
 
-    public ModMobRenderer(EntityRendererProvider.Context context, int extraArmPairs, boolean skullHead,
-                          ResourceLocation texture, int texWidth, int texHeight, float scale) {
-        super(context, new ModMobModel<>(ModMobModel.createLayer(extraArmPairs, skullHead, texWidth, texHeight).bakeRoot(), extraArmPairs), 0.5f);
+    public ModMobRenderer(EntityRendererProvider.Context context, ModMobModel.Props props,
+                          ResourceLocation texture, float scale) {
+        super(context, new ModMobModel<>(ModMobModel.createLayer(props).bakeRoot(), props.extraArmPairs()), 0.5f);
         this.texture = texture;
         this.scale = scale;
     }

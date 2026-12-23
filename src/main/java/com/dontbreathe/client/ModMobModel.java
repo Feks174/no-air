@@ -13,6 +13,13 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 
 public class ModMobModel<T extends LivingEntity> extends EntityModel<T> {
+    public record Props(int extraArmPairs, boolean skullHead, int texWidth, int texHeight,
+                        float legLength, float armLength, float limbWidth, float bodyWidth) {
+        public static Props standard() {
+            return new Props(0, false, 64, 64, 12, 12, 4, 8);
+        }
+    }
+
     private final ModelPart root;
     private final ModelPart head;
     private final ModelPart rightArm;
@@ -35,48 +42,59 @@ public class ModMobModel<T extends LivingEntity> extends EntityModel<T> {
         }
     }
 
-    public static LayerDefinition createLayer(int extraArmPairs, boolean skullHead, int texWidth, int texHeight) {
+    public static LayerDefinition createLayer(Props p) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        float headScale = skullHead ? 1.5f : 1.0f;
+        float headScale = p.skullHead() ? 1.5f : 1.0f;
+        float halfBody = p.bodyWidth() / 2.0f;
+        float halfLimb = p.limbWidth() / 2.0f;
+        float armX = halfBody + 1.0f;
+        float legX = p.bodyWidth() / 4.0f;
+
         PartDefinition head = root.addOrReplaceChild("head",
                 CubeListBuilder.create().texOffs(0, 0).addBox(-4.0f * headScale, -8.0f * headScale, -4.0f * headScale,
                         8.0f * headScale, 8.0f * headScale, 8.0f * headScale),
                 PartPose.ZERO);
-        if (skullHead) {
+        if (p.skullHead()) {
             head.addOrReplaceChild("face",
                     CubeListBuilder.create().texOffs(0, 24).addBox(-3.0f, -6.0f, -4.5f, 6.0f, 3.0f, 1.0f),
                     PartPose.ZERO);
         }
 
         root.addOrReplaceChild("body",
-                CubeListBuilder.create().texOffs(16, 16).addBox(-4.0f, 0.0f, -2.0f, 8.0f, 12.0f, 4.0f),
+                CubeListBuilder.create().texOffs(16, 16).addBox(-halfBody, 0.0f, -2.0f, p.bodyWidth(), 12.0f, 4.0f),
                 PartPose.ZERO);
         root.addOrReplaceChild("right_arm",
-                CubeListBuilder.create().texOffs(40, 16).addBox(-3.0f, -2.0f, -2.0f, 4.0f, 12.0f, 4.0f),
-                PartPose.offset(-5.0f, 2.0f, 0.0f));
+                CubeListBuilder.create().texOffs(40, 16).addBox(-p.limbWidth(), -2.0f, -halfLimb,
+                        p.limbWidth(), p.armLength(), p.limbWidth()),
+                PartPose.offset(-armX, 2.0f, 0.0f));
         root.addOrReplaceChild("left_arm",
-                CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1.0f, -2.0f, -2.0f, 4.0f, 12.0f, 4.0f),
-                PartPose.offset(5.0f, 2.0f, 0.0f));
+                CubeListBuilder.create().texOffs(40, 16).mirror().addBox(0.0f, -2.0f, -halfLimb,
+                        p.limbWidth(), p.armLength(), p.limbWidth()),
+                PartPose.offset(armX, 2.0f, 0.0f));
         root.addOrReplaceChild("right_leg",
-                CubeListBuilder.create().texOffs(0, 16).addBox(-2.0f, 0.0f, -2.0f, 4.0f, 12.0f, 4.0f),
-                PartPose.offset(-1.9f, 12.0f, 0.0f));
+                CubeListBuilder.create().texOffs(0, 16).addBox(-halfLimb, 0.0f, -halfLimb,
+                        p.limbWidth(), p.legLength(), p.limbWidth()),
+                PartPose.offset(-legX, 12.0f, 0.0f));
         root.addOrReplaceChild("left_leg",
-                CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-2.0f, 0.0f, -2.0f, 4.0f, 12.0f, 4.0f),
-                PartPose.offset(1.9f, 12.0f, 0.0f));
+                CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-halfLimb, 0.0f, -halfLimb,
+                        p.limbWidth(), p.legLength(), p.limbWidth()),
+                PartPose.offset(legX, 12.0f, 0.0f));
 
-        for (int i = 0; i < extraArmPairs; i++) {
+        for (int i = 0; i < p.extraArmPairs(); i++) {
             float y = 4.0f + i * 4.0f;
             root.addOrReplaceChild("extra_right_arm_" + i,
-                    CubeListBuilder.create().texOffs(40, 16).addBox(-3.0f, -2.0f, -2.0f, 4.0f, 12.0f, 4.0f),
-                    PartPose.offset(-5.0f, y, 0.0f));
+                    CubeListBuilder.create().texOffs(40, 16).addBox(-p.limbWidth(), -2.0f, -halfLimb,
+                            p.limbWidth(), p.armLength(), p.limbWidth()),
+                    PartPose.offset(-armX, y, 0.0f));
             root.addOrReplaceChild("extra_left_arm_" + i,
-                    CubeListBuilder.create().texOffs(40, 16).mirror().addBox(-1.0f, -2.0f, -2.0f, 4.0f, 12.0f, 4.0f),
-                    PartPose.offset(5.0f, y, 0.0f));
+                    CubeListBuilder.create().texOffs(40, 16).mirror().addBox(0.0f, -2.0f, -halfLimb,
+                            p.limbWidth(), p.armLength(), p.limbWidth()),
+                    PartPose.offset(armX, y, 0.0f));
         }
 
-        return LayerDefinition.create(mesh, texWidth, texHeight);
+        return LayerDefinition.create(mesh, p.texWidth(), p.texHeight());
     }
 
     @Override

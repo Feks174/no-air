@@ -19,28 +19,28 @@ public class ClientRendererRegistrar {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        // Godyonysh: tall skull-headed creature with 4 spear limbs
-        event.registerEntityRenderer(ModEntities.GODYONYSH.get(),
-                ctx -> new ModMobRenderer<>(ctx, 2, true, SKELETON, 64, 32, 1.5f));
-        // Multi-Armed: 6 limbs (4 arms + 2 legs)
-        event.registerEntityRenderer(ModEntities.MULTI_ARMED.get(),
-                ctx -> new ModMobRenderer<>(ctx, 1, false, ZOMBIE, 64, 64, 1.0f));
-        event.registerEntityRenderer(ModEntities.MULTI_ARMED_BRUTE.get(),
-                ctx -> new ModMobRenderer<>(ctx, 1, false, ZOMBIE, 64, 64, 1.6f));
+        // Godyonysh: emaciated tall stalker on long stilt-like limbs, skull head, 4 spear arms
+        event.registerEntityRenderer(ModEntities.GODYONYSH.get(), ctx -> new ModMobRenderer<>(ctx,
+                new ModMobModel.Props(2, true, 64, 32, 24, 20, 2, 6), SKELETON, 1.0f));
+        // Multi-Armed: wiry creature with many long thin arms
+        event.registerEntityRenderer(ModEntities.MULTI_ARMED.get(), ctx -> new ModMobRenderer<>(ctx,
+                new ModMobModel.Props(2, false, 64, 32, 14, 18, 2, 6), ENDERMAN, 1.0f));
+        event.registerEntityRenderer(ModEntities.MULTI_ARMED_BRUTE.get(), ctx -> new ModMobRenderer<>(ctx,
+                new ModMobModel.Props(2, false, 64, 32, 14, 18, 2, 6), ENDERMAN, 1.5f));
         // Black-Eyed Stalker: dark tall figure
-        event.registerEntityRenderer(ModEntities.BLACK_EYED.get(),
-                ctx -> new ModMobRenderer<>(ctx, 0, false, ENDERMAN, 64, 32, 1.1f));
+        event.registerEntityRenderer(ModEntities.BLACK_EYED.get(), ctx -> new ModMobRenderer<>(ctx,
+                ModMobModel.Props.standard(), ENDERMAN, 1.1f));
         // Colossus: giant
-        event.registerEntityRenderer(ModEntities.COLOSSUS.get(),
-                ctx -> new ModMobRenderer<>(ctx, 0, false, ZOMBIE, 64, 64, 3.0f));
+        event.registerEntityRenderer(ModEntities.COLOSSUS.get(), ctx -> new ModMobRenderer<>(ctx,
+                ModMobModel.Props.standard(), ZOMBIE, 3.0f));
         // Human factions
-        event.registerEntityRenderer(ModEntities.CULTIST.get(),
-                ctx -> new ModMobRenderer<>(ctx, 0, false, ZOMBIE_VILLAGER, 64, 64, 1.0f));
-        event.registerEntityRenderer(ModEntities.BANDIT.get(),
-                ctx -> new ModMobRenderer<>(ctx, 0, false, STEVE, 64, 64, 1.0f));
-        event.registerEntityRenderer(ModEntities.CANNIBAL.get(),
-                ctx -> new ModMobRenderer<>(ctx, 0, false, ZOMBIE, 64, 64, 1.0f));
-        event.registerEntityRenderer(ModEntities.HUNTER.get(),
-                ctx -> new ModMobRenderer<>(ctx, 0, false, ALEX, 64, 64, 1.0f));
+        event.registerEntityRenderer(ModEntities.CULTIST.get(), ctx -> new ModMobRenderer<>(ctx,
+                ModMobModel.Props.standard(), ZOMBIE_VILLAGER, 1.0f));
+        event.registerEntityRenderer(ModEntities.BANDIT.get(), ctx -> new ModMobRenderer<>(ctx,
+                ModMobModel.Props.standard(), STEVE, 1.0f));
+        event.registerEntityRenderer(ModEntities.CANNIBAL.get(), ctx -> new ModMobRenderer<>(ctx,
+                ModMobModel.Props.standard(), ZOMBIE, 1.0f));
+        event.registerEntityRenderer(ModEntities.HUNTER.get(), ctx -> new ModMobRenderer<>(ctx,
+                ModMobModel.Props.standard(), ALEX, 1.0f));
     }
 }
