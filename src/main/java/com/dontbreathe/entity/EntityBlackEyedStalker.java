@@ -41,14 +41,19 @@ public class EntityBlackEyedStalker extends Monster {
         if (this.level().isClientSide) return;
         if (this.hypnotizeCooldown > 0) this.hypnotizeCooldown--;
 
-        LivingEntity target = this.getTarget();
-        if (target != null && this.hypnotizeCooldown <= 0 && this.hasLineOfSight(target)
-                && this.distanceTo(target) < 10.0 && this.distanceTo(target) > 3.0) {
-            // Gaze hypnosis: darkness, blindness + slowness
-            target.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0));
-            target.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 100, 0));
-            target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
-            this.hypnotizeCooldown = 200;
+        if (this.hypnotizeCooldown <= 0) {
+            for (Player player : this.level().getEntitiesOfClass(Player.class, this.getBoundingBox().inflate(16.0))) {
+                net.minecraft.world.phys.Vec3 toStalker = this.getEyePosition().subtract(player.getEyePosition());
+                if (toStalker.length() > 16.0) continue;
+                boolean lookingAtMe = player.getViewVector(1.0f).normalize().dot(toStalker.normalize()) > 0.98;
+                if (lookingAtMe && player.hasLineOfSight(this)) {
+                    // Gaze hypnosis: nausea + inability to walk
+                    player.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0));
+                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 10));
+                    this.hypnotizeCooldown = 100;
+                    break;
+                }
+            }
         }
     }
 }

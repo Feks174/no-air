@@ -12,7 +12,7 @@ public class ModMobRenderer<T extends Monster> extends LivingEntityRenderer<T, M
 
     public ModMobRenderer(EntityRendererProvider.Context context, ModMobModel.Props props,
                           ResourceLocation texture, float scale) {
-        super(context, new ModMobModel<>(ModMobModel.createLayer(props).bakeRoot(), props.extraArmPairs()), 0.5f);
+        super(context, new ModMobModel<>(ModMobModel.createLayer(props).bakeRoot(), props), 0.5f);
         this.texture = texture;
         this.scale = scale;
     }
