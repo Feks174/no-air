@@ -1,0 +1,20 @@
+{
+  "item.dontbreathe.gas_mask": "Противогаз",
+  "item.dontbreathe.gas_mask_filter": "Фильтр противогаза",
+  "item.dontbreathe.scarf": "Шarf",
+  "item.dontbreathe.respirator": "Респиратор",
+  "item.dontbreathe.black_slime_ball": "Чёрная слюна",
+  "entity.dontbreathe.godyonysh": "Гадёныш",
+  "entity.dontbreathe.multi_armed": "Многорукий",
+  "entity.dontbreathe.multi_armed_brute": "Многорукий исполин",
+  "entity.dontbreathe.black_eyed_stalker": "Глазастый сталкер",
+  "entity.dontbreathe.colossus": "Колосс",
+  "entity.dontbreathe.cultist": "Сектант",
+  "entity.dontbreathe.bandit": "Бандит",
+  "entity.dontbreathe.cannibal": "Каннибал",
+  "entity.dontbreathe.hunter": "Охотник",
+  "message.dontbreathe.exposed": "Ты надышался чёрными спорами...",
+  "message.dontbreathe.symptom1": "Во рту чёрная слюна. Лёгкие горят.",
+  "message.dontbreathe.symptom2": "Кожа темнеет и отслаивается...",
+  "message.dontbreathe.dead": "Зараза добила тебя. Не дышал бы..."
+}

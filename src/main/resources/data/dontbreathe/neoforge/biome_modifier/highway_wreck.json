@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_plains",
+  "features": "dontbreathe:highway_wreck",
+  "step": "underground_structures"
+}
