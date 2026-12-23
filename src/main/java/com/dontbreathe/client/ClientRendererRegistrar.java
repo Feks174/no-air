@@ -19,16 +19,16 @@ public class ClientRendererRegistrar {
         // Godyonysh: skull head on long neck, oval body, stilt legs, spear arms (+1 block height)
         event.registerEntityRenderer(ModEntities.GODYONYSH.get(), ctx -> new ModMobRenderer<>(ctx,
                 ModMobModel.Props.standard().arms(2).skull().legLength(24).armLength(20)
-                        .limbWidth(2).bodyWidth(6).neck(6).extraLegs(1),
+                        .limbWidth(2).bodyWidth(6).neck(6).extraLegs(1).ovalBody(),
                 texture("godyonysh"), 1.33f));
         // Multi-Armed: oval dark body with many long thin arms
         event.registerEntityRenderer(ModEntities.MULTI_ARMED.get(), ctx -> new ModMobRenderer<>(ctx,
                 ModMobModel.Props.standard().arms(2).legLength(14).armLength(18)
-                        .limbWidth(2).bodyWidth(6),
+                        .limbWidth(2).bodyWidth(6).ovalBody().singleEye(),
                 texture("multi_armed"), 1.5f));
         event.registerEntityRenderer(ModEntities.MULTI_ARMED_BRUTE.get(), ctx -> new ModMobRenderer<>(ctx,
                 ModMobModel.Props.standard().arms(2).legLength(14).armLength(18)
-                        .limbWidth(2).bodyWidth(6),
+                        .limbWidth(2).bodyWidth(6).ovalBody().singleEye(),
                 texture("multi_armed_brute"), 2.0f));
         // Black-Eyed Stalker: hypnotic gaze
         event.registerEntityRenderer(ModEntities.BLACK_EYED.get(), ctx -> new ModMobRenderer<>(ctx,

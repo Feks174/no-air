@@ -25,6 +25,8 @@ public class ModMobModel<T extends LivingEntity> extends EntityModel<T> {
         public boolean hood = false;
         public int extraLegPairs = 0;
         public boolean weapon = false;
+        public boolean ovalBody = false;
+        public boolean singleEye = false;
 
         public static Props standard() { return new Props(); }
         public Props arms(int pairs) { this.extraArmPairs = pairs; return this; }
@@ -37,6 +39,8 @@ public class ModMobModel<T extends LivingEntity> extends EntityModel<T> {
         public Props hood() { this.hood = true; return this; }
         public Props extraLegs(int pairs) { this.extraLegPairs = pairs; return this; }
         public Props weapon() { this.weapon = true; return this; }
+        public Props ovalBody() { this.ovalBody = true; return this; }
+        public Props singleEye() { this.singleEye = true; return this; }
     }
 
     private final ModelPart root;
@@ -91,6 +95,21 @@ public class ModMobModel<T extends LivingEntity> extends EntityModel<T> {
             head.addOrReplaceChild("face",
                     CubeListBuilder.create().texOffs(0, 24).addBox(-3.0f, -6.0f, -4.5f, 6.0f, 3.0f, 1.0f),
                     PartPose.ZERO);
+            // Skull jaw and dark eye sockets
+            head.addOrReplaceChild("jaw",
+                    CubeListBuilder.create().texOffs(0, 24).addBox(-3.0f, -1.0f, -4.0f, 6.0f, 2.0f, 4.0f),
+                    PartPose.ZERO);
+            head.addOrReplaceChild("socket_left",
+                    CubeListBuilder.create().texOffs(0, 24).addBox(-3.0f, -6.0f, -4.6f, 2.0f, 2.0f, 0.5f),
+                    PartPose.ZERO);
+            head.addOrReplaceChild("socket_right",
+                    CubeListBuilder.create().texOffs(0, 24).addBox(1.0f, -6.0f, -4.6f, 2.0f, 2.0f, 0.5f),
+                    PartPose.ZERO);
+        }
+        if (p.singleEye) {
+            head.addOrReplaceChild("eye",
+                    CubeListBuilder.create().texOffs(0, 24).addBox(-2.0f, -6.0f, -4.6f, 4.0f, 4.0f, 0.5f),
+                    PartPose.ZERO);
         }
         if (p.hood) {
             head.addOrReplaceChild("hood_base",
@@ -104,9 +123,18 @@ public class ModMobModel<T extends LivingEntity> extends EntityModel<T> {
                     PartPose.ZERO);
         }
 
-        root.addOrReplaceChild("body",
-                CubeListBuilder.create().texOffs(16, 16).addBox(-halfBody, 0.0f, -2.0f, p.bodyWidth, 12.0f, 4.0f),
-                PartPose.ZERO);
+        if (p.ovalBody) {
+            root.addOrReplaceChild("body",
+                    CubeListBuilder.create()
+                            .texOffs(16, 16).addBox(-halfBody + 1.0f, 0.0f, -2.0f, p.bodyWidth - 2.0f, 4.0f, 4.0f)
+                            .texOffs(16, 16).addBox(-halfBody, 4.0f, -2.5f, p.bodyWidth, 5.0f, 5.0f)
+                            .texOffs(16, 16).addBox(-halfBody + 1.0f, 9.0f, -2.0f, p.bodyWidth - 2.0f, 3.0f, 4.0f),
+                    PartPose.ZERO);
+        } else {
+            root.addOrReplaceChild("body",
+                    CubeListBuilder.create().texOffs(16, 16).addBox(-halfBody, 0.0f, -2.0f, p.bodyWidth, 12.0f, 4.0f),
+                    PartPose.ZERO);
+        }
 
         List<PartDefinition> arms = new ArrayList<>();
         arms.add(root.addOrReplaceChild("right_arm",

@@ -64,10 +64,10 @@ public class InfectionSystem {
         boolean protectedByMask = isWearingGasMask(player);
         double tempFactor = TemperatureModifier.infectionSpeedFactor(player);
 
-        if (inSpores && !protectedByMask) {
-            // Gas mask protection is endless while worn; unprotected: black fog
+        if (inSpores) {
+            // Black fog darkens the screen always, even with a gas mask worn
             player.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 60, 0));
-            if (inf.stage == Stage.CLEAN) {
+            if (!protectedByMask && inf.stage == Stage.CLEAN) {
                 inf.stage = Stage.EXPOSED;
                 inf.infectedAt = player.level().getGameTime();
                 inf.totalDurationTicks = (long) (BASE_INFECTION_TICKS / tempFactor);
