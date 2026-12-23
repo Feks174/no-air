@@ -42,10 +42,10 @@ public class SporeCloud {
         CLOUDS.put(key, new CloudInstance(level, center, scaledRadius, duration));
 
         // Thick black smoke volume: stacked colored clouds at different heights
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 5; i++) {
             AreaEffectCloud visual = new AreaEffectCloud(level,
-                    center.getX() + 0.5, center.getY() + 0.5 + i * 2.0, center.getZ() + 0.5);
-            visual.setRadius((float) (scaledRadius * (1.0 - i * 0.2)));
+                    center.getX() + 0.5, center.getY() + 0.5 + i * 1.5, center.getZ() + 0.5);
+            visual.setRadius((float) (scaledRadius * 1.2 * (1.0 - i * 0.15)));
             visual.setDuration(duration);
             visual.setWaitTime(0);
             visual.setParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, 0xFF0A0A10));
@@ -55,7 +55,7 @@ public class SporeCloud {
         // Dense smoke core for volume
         AreaEffectCloud smoke = new AreaEffectCloud(level,
                 center.getX() + 0.5, center.getY() + 1.5, center.getZ() + 0.5);
-        smoke.setRadius((float) scaledRadius);
+        smoke.setRadius((float) (scaledRadius * 1.2));
         smoke.setDuration(duration);
         smoke.setWaitTime(0);
         smoke.setParticle(ParticleTypes.LARGE_SMOKE);

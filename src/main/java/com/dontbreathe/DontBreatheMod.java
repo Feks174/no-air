@@ -40,6 +40,7 @@ public class DontBreatheMod {
 
         modBus.addListener(this::registerAttributes);
         InfectionSystem.init(modBus);
+        MobAudioSystem.init(modBus);
         LOGGER.info("Don't Breathe mod loaded");
     }
 

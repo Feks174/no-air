@@ -16,11 +16,9 @@ public class ClientRendererRegistrar {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        // Godyonysh: skull head on long neck, oval body, stilt legs, spear arms (+1 block height)
-        event.registerEntityRenderer(ModEntities.GODYONYSH.get(), ctx -> new ModMobRenderer<>(ctx,
-                ModMobModel.Props.standard().arms(2).skull().legLength(24).armLength(20)
-                        .limbWidth(2).bodyWidth(6).neck(6).extraLegs(1).ovalBody(),
-                texture("godyonysh"), 1.33f));
+        // Godyonysh: quadruped cow-based model with pale recolored texture
+        event.registerEntityRenderer(ModEntities.GODYONYSH.get(), ctx -> new ModCowRenderer<>(ctx,
+                texture("godyonysh_cow"), 1.5f));
         // Multi-Armed: oval dark body with many long thin arms
         event.registerEntityRenderer(ModEntities.MULTI_ARMED.get(), ctx -> new ModMobRenderer<>(ctx,
                 ModMobModel.Props.standard().arms(2).legLength(14).armLength(18)
@@ -34,17 +32,18 @@ public class ClientRendererRegistrar {
         event.registerEntityRenderer(ModEntities.BLACK_EYED.get(), ctx -> new ModMobRenderer<>(ctx,
                 ModMobModel.Props.standard().armLength(18).limbWidth(2).bodyWidth(6),
                 texture("black_eyed_stalker"), 1.6f));
-        // Colossus: giant (+3 blocks height)
+        // Colossus: alternate massive long-armed silhouette
         event.registerEntityRenderer(ModEntities.COLOSSUS.get(), ctx -> new ModMobRenderer<>(ctx,
-                ModMobModel.Props.standard(), texture("colossus"), 4.5f));
-        // Human factions with hoods and weapons per references
+                ModMobModel.Props.standard().armLength(20).limbWidth(6).bodyWidth(12).legLength(16).ovalBody(),
+                texture("colossus"), 4.0f));
+        // Human factions at player height or half a block taller
         event.registerEntityRenderer(ModEntities.CULTIST.get(), ctx -> new ModMobRenderer<>(ctx,
-                ModMobModel.Props.standard().hood(), texture("cultist"), 1.5f));
+                ModMobModel.Props.standard().hood(), texture("cultist"), 1.25f));
         event.registerEntityRenderer(ModEntities.BANDIT.get(), ctx -> new ModMobRenderer<>(ctx,
-                ModMobModel.Props.standard().hood(), texture("bandit"), 1.5f));
+                ModMobModel.Props.standard().hood(), texture("bandit"), 1.25f));
         event.registerEntityRenderer(ModEntities.CANNIBAL.get(), ctx -> new ModMobRenderer<>(ctx,
-                ModMobModel.Props.standard(), texture("cannibal"), 1.5f));
+                ModMobModel.Props.standard(), texture("cannibal"), 1.25f));
         event.registerEntityRenderer(ModEntities.HUNTER.get(), ctx -> new ModMobRenderer<>(ctx,
-                ModMobModel.Props.standard().weapon(), texture("hunter"), 1.5f));
+                ModMobModel.Props.standard().weapon(), texture("hunter"), 1.25f));
     }
 }

@@ -80,17 +80,18 @@ public class ModMobModel<T extends LivingEntity> extends EntityModel<T> {
         float halfLimb = p.limbWidth / 2.0f;
         float armX = halfBody + 1.0f;
         float legX = p.bodyWidth / 4.0f;
+        float baseY = 12.0f - p.legLength;
 
         if (p.neckLength > 0) {
             root.addOrReplaceChild("neck",
-                    CubeListBuilder.create().texOffs(0, 0).addBox(-1.5f, -p.neckLength, -1.5f, 3.0f, p.neckLength, 3.0f),
+                    CubeListBuilder.create().texOffs(0, 0).addBox(-1.5f, baseY - p.neckLength, -1.5f, 3.0f, p.neckLength, 3.0f),
                     PartPose.ZERO);
         }
 
         PartDefinition head = root.addOrReplaceChild("head",
                 CubeListBuilder.create().texOffs(0, 0).addBox(-4.0f * headScale, -8.0f * headScale, -4.0f * headScale,
                         8.0f * headScale, 8.0f * headScale, 8.0f * headScale),
-                PartPose.offset(0.0f, -p.neckLength, 0.0f));
+                PartPose.offset(0.0f, baseY - p.neckLength, 0.0f));
         if (p.skullHead) {
             head.addOrReplaceChild("face",
                     CubeListBuilder.create().texOffs(0, 24).addBox(-3.0f, -6.0f, -4.5f, 6.0f, 3.0f, 1.0f),
@@ -129,25 +130,25 @@ public class ModMobModel<T extends LivingEntity> extends EntityModel<T> {
                             .texOffs(16, 16).addBox(-halfBody + 1.0f, 0.0f, -2.0f, p.bodyWidth - 2.0f, 4.0f, 4.0f)
                             .texOffs(16, 16).addBox(-halfBody, 4.0f, -2.5f, p.bodyWidth, 5.0f, 5.0f)
                             .texOffs(16, 16).addBox(-halfBody + 1.0f, 9.0f, -2.0f, p.bodyWidth - 2.0f, 3.0f, 4.0f),
-                    PartPose.ZERO);
+                    PartPose.offset(0.0f, baseY, 0.0f));
         } else {
             root.addOrReplaceChild("body",
                     CubeListBuilder.create().texOffs(16, 16).addBox(-halfBody, 0.0f, -2.0f, p.bodyWidth, 12.0f, 4.0f),
-                    PartPose.ZERO);
+                    PartPose.offset(0.0f, baseY, 0.0f));
         }
 
         List<PartDefinition> arms = new ArrayList<>();
         arms.add(root.addOrReplaceChild("right_arm",
                 CubeListBuilder.create().texOffs(40, 16).addBox(-p.limbWidth, -2.0f, -halfLimb,
                         p.limbWidth, p.armLength, p.limbWidth),
-                PartPose.offset(-armX, 2.0f, 0.0f)));
+                PartPose.offset(-armX, baseY + 2.0f, 0.0f)));
         arms.add(root.addOrReplaceChild("left_arm",
                 CubeListBuilder.create().texOffs(40, 16).mirror().addBox(0.0f, -2.0f, -halfLimb,
                         p.limbWidth, p.armLength, p.limbWidth),
-                PartPose.offset(armX, 2.0f, 0.0f)));
+                PartPose.offset(armX, baseY + 2.0f, 0.0f)));
 
         for (int i = 0; i < p.extraArmPairs; i++) {
-            float y = 4.0f + i * 4.0f;
+            float y = baseY + 4.0f + i * 4.0f;
             arms.add(root.addOrReplaceChild("extra_right_arm_" + i,
                     CubeListBuilder.create().texOffs(40, 16).addBox(-p.limbWidth, -2.0f, -halfLimb,
                             p.limbWidth, p.armLength, p.limbWidth),
@@ -174,22 +175,22 @@ public class ModMobModel<T extends LivingEntity> extends EntityModel<T> {
         root.addOrReplaceChild("right_leg",
                 CubeListBuilder.create().texOffs(0, 16).addBox(-halfLimb, 0.0f, -halfLimb,
                         p.limbWidth, p.legLength, p.limbWidth),
-                PartPose.offset(-legX, 12.0f, 0.0f));
+                PartPose.offset(-legX, baseY + 12.0f, 0.0f));
         root.addOrReplaceChild("left_leg",
                 CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-halfLimb, 0.0f, -halfLimb,
                         p.limbWidth, p.legLength, p.limbWidth),
-                PartPose.offset(legX, 12.0f, 0.0f));
+                PartPose.offset(legX, baseY + 12.0f, 0.0f));
 
         for (int i = 0; i < p.extraLegPairs; i++) {
             float offset = legX + 2.0f * (i + 1);
             root.addOrReplaceChild("extra_right_leg_" + i,
                     CubeListBuilder.create().texOffs(0, 16).addBox(-halfLimb, 0.0f, -halfLimb,
                             p.limbWidth, p.legLength, p.limbWidth),
-                    PartPose.offset(-offset, 12.0f, 0.0f));
+                    PartPose.offset(-offset, baseY + 12.0f, 0.0f));
             root.addOrReplaceChild("extra_left_leg_" + i,
                     CubeListBuilder.create().texOffs(0, 16).mirror().addBox(-halfLimb, 0.0f, -halfLimb,
                             p.limbWidth, p.legLength, p.limbWidth),
-                    PartPose.offset(offset, 12.0f, 0.0f));
+                    PartPose.offset(offset, baseY + 12.0f, 0.0f));
         }
 
         return LayerDefinition.create(mesh, p.texWidth, p.texHeight);
