@@ -51,10 +51,10 @@ public class EntityGodyonysh extends Monster {
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 16.0f));
         this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(0, new HurtByTargetGoal(this));
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, net.minecraft.world.entity.animal.Animal.class, true));
-        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, net.minecraft.world.entity.animal.IronGolem.class, true));
-        this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, net.minecraft.world.entity.npc.Villager.class, true));
+        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, EntityCultist.class, true));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, EntityBandit.class, true));
+        this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, EntityCannibal.class, true));
+        this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, EntityHunter.class, true));
     }
 
     @Override

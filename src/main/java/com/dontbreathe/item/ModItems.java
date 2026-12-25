@@ -3,6 +3,11 @@ package com.dontbreathe.item;
 import com.dontbreathe.DontBreatheMod;
 import com.dontbreathe.entity.ModEntities;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
@@ -26,15 +31,22 @@ public class ModItems {
             () -> new Item(new Item.Properties()));
 
     public static final DeferredItem<Item> KNIFE = DontBreatheMod.ITEMS.register("knife",
-            () -> new Item(new Item.Properties()));
+            () -> new Item(new Item.Properties().attributes(ItemAttributeModifiers.builder()
+                    .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(
+                            ResourceLocation.fromNamespaceAndPath(DontBreatheMod.MOD_ID, "knife_damage"),
+                            4.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
+                    .build())));
 
     public static final DeferredItem<Item> MOSIN_RIFLE = DontBreatheMod.ITEMS.register("mosin_rifle",
-            () -> new Item(new Item.Properties()));
+            () -> new FirearmItem(new Item.Properties(), 6.0, 1, 40, 5, 64.0));
 
     public static final DeferredItem<Item> DOUBLE_BARREL_SHOTGUN = DontBreatheMod.ITEMS.register("double_barrel_shotgun",
-            () -> new Item(new Item.Properties()));
+            () -> new FirearmItem(new Item.Properties(), 4.0, 6, 20, 2, 24.0));
 
     public static final DeferredItem<Item> SINGLE_SHOT_RIFLE = DontBreatheMod.ITEMS.register("single_shot_rifle",
+            () -> new FirearmItem(new Item.Properties(), 5.0, 1, 30, 1, 48.0));
+
+    public static final DeferredItem<Item> BULLET = DontBreatheMod.ITEMS.register("bullet",
             () -> new Item(new Item.Properties()));
 
     public static final DeferredItem<Item> DARKNESS_ICON = DontBreatheMod.ITEMS.register("darkness_icon",

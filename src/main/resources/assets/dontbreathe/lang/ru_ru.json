@@ -32,5 +32,7 @@
   "item.dontbreathe.knife": "Нож",
   "item.dontbreathe.mosin_rifle": "Винтовка Мосина",
   "item.dontbreathe.double_barrel_shotgun": "Двустволка",
-  "item.dontbreathe.single_shot_rifle": "Однозарядная винтовка"
+  "item.dontbreathe.single_shot_rifle": "Однозарядная винтовка",
+  "item.dontbreathe.bullet": "Патрон",
+  "message.dontbreathe.no_ammo": "Нет патронов для перезарядки."
 }

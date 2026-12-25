@@ -16,9 +16,9 @@ public class ClientRendererRegistrar {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        // Godyonysh remains cow-based per earlier reference request
-        event.registerEntityRenderer(ModEntities.GODYONYSH.get(), ctx -> new ModCowRenderer<>(ctx,
-                texture("godyonysh_cow"), 1.5f));
+        // Godyonysh: reference skull-headed stilt creature
+        event.registerEntityRenderer(ModEntities.GODYONYSH.get(), ctx -> new BlockbenchMobRenderer<>(ctx,
+                "godyonysh", texture("godyonysh"), 1.2f));
 
         // Detailed Blockbench JSON models
         event.registerEntityRenderer(ModEntities.MULTI_ARMED.get(), ctx -> new BlockbenchMobRenderer<>(ctx,

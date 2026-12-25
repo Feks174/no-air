@@ -93,6 +93,14 @@ public class SporeCloud {
         return CLOUDS.size();
     }
 
+    private static boolean isAlliedMonster(LivingEntity entity) {
+        return entity instanceof com.dontbreathe.entity.EntityGodyonysh
+                || entity instanceof com.dontbreathe.entity.EntityMultiArmed
+                || entity instanceof com.dontbreathe.entity.EntityMultiArmedBrute
+                || entity instanceof com.dontbreathe.entity.EntityBlackEyedStalker
+                || entity instanceof com.dontbreathe.entity.EntityColossus;
+    }
+
     public static void damageLivingEntities() {
         Set<UUID> hit = new HashSet<>();
         for (CloudInstance cloud : CLOUDS.values()) {
@@ -101,6 +109,7 @@ public class SporeCloud {
             for (LivingEntity entity : cloud.level.getEntitiesOfClass(LivingEntity.class, area)) {
                 if (hit.contains(entity.getUUID())) continue;
                 if (entity.getType().is(EntityTypeTags.UNDEAD)) continue;
+                if (isAlliedMonster(entity)) continue;
                 if (cloud.contains(entity)) {
                     entity.hurt(entity.damageSources().magic(), 1.0f);
                     hit.add(entity.getUUID());

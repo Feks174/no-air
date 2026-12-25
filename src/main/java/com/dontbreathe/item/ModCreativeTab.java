@@ -29,6 +29,7 @@ public class ModCreativeTab {
                         output.accept(ModItems.MOSIN_RIFLE.get());
                         output.accept(ModItems.DOUBLE_BARREL_SHOTGUN.get());
                         output.accept(ModItems.SINGLE_SHOT_RIFLE.get());
+                        output.accept(ModItems.BULLET.get());
                         output.accept(ModItems.GODYONYSH_SPAWN_EGG.get());
                         output.accept(ModItems.MULTI_ARMED_SPAWN_EGG.get());
                         output.accept(ModItems.MULTI_ARMED_BRUTE_SPAWN_EGG.get());
