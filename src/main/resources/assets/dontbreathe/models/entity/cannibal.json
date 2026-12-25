@@ -1,7 +1,7 @@
 {
   "credit": "dontbreathe",
-  "texturewidth": 64,
-  "textureheight": 64,
+  "texturewidth": 128,
+  "textureheight": 128,
   "geometry": {
     "model": {
       "bones": [
@@ -239,6 +239,38 @@
               "uv": [
                 40,
                 16
+              ]
+            },
+            {
+              "origin": [
+                -6.0,
+                10.0,
+                -2.0
+              ],
+              "size": [
+                2.0,
+                2.0,
+                3.0
+              ],
+              "uv": [
+                64,
+                64
+              ]
+            },
+            {
+              "origin": [
+                -5.5,
+                10.0,
+                -10.0
+              ],
+              "size": [
+                1.0,
+                1.0,
+                8.0
+              ],
+              "uv": [
+                64,
+                0
               ]
             }
           ]

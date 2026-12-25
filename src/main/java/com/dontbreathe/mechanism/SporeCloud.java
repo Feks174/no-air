@@ -4,7 +4,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.AreaEffectCloud;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
+
+import java.util.HashSet;
+import java.util.Set;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -85,5 +91,21 @@ public class SporeCloud {
 
     public static int activeClouds() {
         return CLOUDS.size();
+    }
+
+    public static void damageLivingEntities() {
+        Set<UUID> hit = new HashSet<>();
+        for (CloudInstance cloud : CLOUDS.values()) {
+            if (cloud.level.isClientSide) continue;
+            AABB area = new AABB(cloud.center).inflate(cloud.radius + 1.0, 6.0, cloud.radius + 1.0);
+            for (LivingEntity entity : cloud.level.getEntitiesOfClass(LivingEntity.class, area)) {
+                if (hit.contains(entity.getUUID())) continue;
+                if (entity.getType().is(EntityTypeTags.UNDEAD)) continue;
+                if (cloud.contains(entity)) {
+                    entity.hurt(entity.damageSources().magic(), 1.0f);
+                    hit.add(entity.getUUID());
+                }
+            }
+        }
     }
 }

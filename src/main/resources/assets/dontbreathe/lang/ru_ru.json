@@ -28,5 +28,9 @@
   "item.dontbreathe.cannibal_spawn_egg": "Яйцо призыва Каннибала",
   "item.dontbreathe.hunter_spawn_egg": "Яйцо призыва Охотника",
   "message.dontbreathe.filter_replaced": "Новый фильтр установлен. Маска снова работает.",
-  "message.dontbreathe.filter_fresh": "Фильтр ещё в порядке, замена не нужна."
+  "message.dontbreathe.filter_fresh": "Фильтр ещё в порядке, замена не нужна.",
+  "item.dontbreathe.knife": "Нож",
+  "item.dontbreathe.mosin_rifle": "Винтовка Мосина",
+  "item.dontbreathe.double_barrel_shotgun": "Двустволка",
+  "item.dontbreathe.single_shot_rifle": "Однозарядная винтовка"
 }

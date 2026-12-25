@@ -39,6 +39,9 @@ public class InfectionSystem {
 
     private static void onServerTick(ServerTickEvent.Post event) {
         SporeCloud.tickAll();
+        if (event.getServer().getTickCount() % 40 == 0) {
+            SporeCloud.damageLivingEntities();
+        }
     }
 
     private static void onPlayerDeath(LivingDeathEvent event) {

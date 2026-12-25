@@ -25,6 +25,18 @@ public class ModItems {
     public static final DeferredItem<Item> BLACK_SLIME_BALL = DontBreatheMod.ITEMS.register("black_slime_ball",
             () -> new Item(new Item.Properties()));
 
+    public static final DeferredItem<Item> KNIFE = DontBreatheMod.ITEMS.register("knife",
+            () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<Item> MOSIN_RIFLE = DontBreatheMod.ITEMS.register("mosin_rifle",
+            () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<Item> DOUBLE_BARREL_SHOTGUN = DontBreatheMod.ITEMS.register("double_barrel_shotgun",
+            () -> new Item(new Item.Properties()));
+
+    public static final DeferredItem<Item> SINGLE_SHOT_RIFLE = DontBreatheMod.ITEMS.register("single_shot_rifle",
+            () -> new Item(new Item.Properties()));
+
     public static final DeferredItem<Item> DARKNESS_ICON = DontBreatheMod.ITEMS.register("darkness_icon",
             () -> new Item(new Item.Properties()));
 

@@ -25,6 +25,10 @@ public class ModCreativeTab {
                         output.accept(ModItems.GAS_MASK_FILTER.get());
                         output.accept(ModItems.RESPIRATOR.get());
                         output.accept(ModItems.BLACK_SLIME_BALL.get());
+                        output.accept(ModItems.KNIFE.get());
+                        output.accept(ModItems.MOSIN_RIFLE.get());
+                        output.accept(ModItems.DOUBLE_BARREL_SHOTGUN.get());
+                        output.accept(ModItems.SINGLE_SHOT_RIFLE.get());
                         output.accept(ModItems.GODYONYSH_SPAWN_EGG.get());
                         output.accept(ModItems.MULTI_ARMED_SPAWN_EGG.get());
                         output.accept(ModItems.MULTI_ARMED_BRUTE_SPAWN_EGG.get());
