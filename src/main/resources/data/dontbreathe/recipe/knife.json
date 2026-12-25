@@ -3,14 +3,14 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "minecraft:black_dye"
+      "item": "minecraft:iron_ingot"
     },
     {
-      "item": "minecraft:slime_ball"
+      "item": "minecraft:stick"
     }
   ],
   "result": {
-    "id": "dontbreathe:black_slime_ball",
+    "id": "dontbreathe:knife",
     "count": 1
   }
 }

@@ -1,10 +1,13 @@
 package com.dontbreathe.mechanism;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -25,10 +28,12 @@ public class InfectionSystem {
         public long infectedAt = -1;
         public long totalDurationTicks = -1;
         public int daysLeft = -1;
+        public long nextSlimeDrop = -1;
     }
 
     private static final long BASE_INFECTION_TICKS = 3 * 24000L; // 3 game days until death
     private static final long INCUBATION_TICKS = 24000L; // 20 real minutes = 1 game day incubation
+    private static final long SLIME_DROP_INTERVAL_TICKS = 12000L; // 10 real minutes
     private static final Map<UUID, Infection> INFECTIONS = new HashMap<>();
 
     public static void init(IEventBus modBus) {
@@ -75,6 +80,7 @@ public class InfectionSystem {
                 inf.infectedAt = player.level().getGameTime();
                 inf.totalDurationTicks = (long) (BASE_INFECTION_TICKS / tempFactor);
                 inf.daysLeft = 3;
+                inf.nextSlimeDrop = inf.infectedAt + SLIME_DROP_INTERVAL_TICKS;
                 player.displayClientMessage(Component.translatable("message.dontbreathe.exposed"), true);
             }
         }
@@ -93,6 +99,14 @@ public class InfectionSystem {
             }
 
             inf.daysLeft = (int) Math.ceil(remaining / 24000.0);
+
+            if (now >= inf.nextSlimeDrop && player.isAlive()) {
+                // Surviving the black disease periodically drops black slime and a cough
+                player.drop(new ItemStack(com.dontbreathe.item.ModItems.BLACK_SLIME_BALL.get()), false);
+                player.level().playSound(null, player.blockPosition(), SoundEvents.PANDA_SNEEZE,
+                        SoundSource.PLAYERS, 1.0f, 0.7f);
+                inf.nextSlimeDrop = now + SLIME_DROP_INTERVAL_TICKS;
+            }
 
             if (elapsed >= INCUBATION_TICKS) {
                 // There is no cure: Poison begins after incubation and grows every game day
